@@ -37,7 +37,7 @@ function match(w,k){if(k==="ไฮไลต์")return!!w.hl;if(k==="ทั้�
 function setCur(c){cur=c;try{history.replaceState(null,"","#"+encodeURIComponent(c))}catch(e){}render()}
 function render(){if(!F)return;
  F.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=function(){setCur(c)};F.appendChild(b)});
- if(Q){Q.innerHTML="<small>หมวดที่ลูกค้าหาบ่อย</small>";QT.forEach(function(t){var n=works.filter(function(w){return match(w,t.k)}).length,b=document.createElement("button");b.type="button";b.innerHTML=t.l+"<b>"+n+"</b>";b.setAttribute("aria-pressed",t.k===cur);b.onclick=function(){setCur(t.k===cur?"ทั้งหมด":t.k)};Q.appendChild(b)})}
+ if(Q){Q.innerHTML="";QT.forEach(function(t){var n=works.filter(function(w){return match(w,t.k)}).length,b=document.createElement("button");b.type="button";b.innerHTML=t.l+"<b>"+n+"</b>";b.setAttribute("aria-pressed",t.k===cur);b.onclick=function(){setCur(t.k===cur?"ทั้งหมด":t.k)};Q.appendChild(b)})}
  var pr=F.querySelector('[aria-pressed="true"]');if(pr&&F.scrollWidth>F.clientWidth)F.scrollLeft=pr.offsetLeft-(F.clientWidth-pr.offsetWidth)/2;
  G.innerHTML="";G2.innerHTML="";works.forEach(function(w){if(!match(w,cur))return;
   var a=document.createElement("button");a.className="card"+(w.h?" h":"");var g=w.g.split(",");
