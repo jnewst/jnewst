@@ -13,7 +13,7 @@
   im.alt="";if(i>2)im.loading="lazy";im.src=cover(a);f.appendChild(im);b.appendChild(f);
   b.appendChild(el("b","",a.t));
   b.appendChild(el("small","",[a.imgs.length+" ภาพ",a.c,a.y].filter(Boolean).join(" · ")));
-  b.onclick=function(){open(a)};G.appendChild(b);return b});
+  b.onclick=function(){album(a)};G.appendChild(b);return b});
 
  var F=$("ex-filters"),cats=["ทั้งหมด"];
  data.forEach(function(a){if(a.c&&cats.indexOf(a.c)<0)cats.push(a.c)});
@@ -24,20 +24,30 @@
    cards.forEach(function(card,k){card.hidden=i>0&&data[k].c!==c})};
   F.appendChild(b)});
 
+ var A=$("ab"),AG=$("ab-grid"),T=$("lb-t");
+ function album(a){
+  cur=a;$("ab-title").textContent=a.t;$("ab-count").textContent=a.imgs.length+" ภาพ";AG.innerHTML="";S.innerHTML="";
+  a.imgs.forEach(function(p,k){
+   var b=el("button"),im=el("img");b.type="button";b.setAttribute("aria-label","เปิดภาพที่ "+(k+1));
+   b.style.setProperty("--r",p.r||0.667);
+   im.alt="";im.decoding="async";if(k>11)im.loading="lazy";
+   im.onload=function(){b.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(4))};
+   im.src=src(p);b.appendChild(im);b.onclick=function(){open(k)};AG.appendChild(b);
+   var t=el("button"),ti=el("img");t.type="button";t.setAttribute("aria-label","ภาพที่ "+(k+1));
+   ti.loading="lazy";ti.alt="";ti.src=src(p);t.appendChild(ti);t.onclick=function(){show(k)};S.appendChild(t)});
+  A.showModal();A.scrollTop=0;document.documentElement.style.overflow="hidden"}
+ A.addEventListener("close",function(){document.documentElement.style.overflow=""});
+ $("ab-back").onclick=function(){A.close()};
  var L=$("lb"),I=$("lb-img"),S=$("lb-strip"),cur,n=0;
  function show(i){
   var len=cur.imgs.length;n=(i+len)%len;
   I.src=src(cur.imgs[n]);I.alt=cur.t+" ภาพที่ "+(n+1);$("lb-count").textContent=(n+1)+" / "+len;
   [].forEach.call(S.children,function(t,k){t.setAttribute("aria-current",k===n)});
-  var t=S.children[n];S.scrollLeft=t.offsetLeft-(S.clientWidth-t.offsetWidth)/2;
+  var t=S.children[n];if(!S.hidden)S.scrollLeft=t.offsetLeft-(S.clientWidth-t.offsetWidth)/2;
   new Image().src=src(cur.imgs[(n+1)%len])}
- function open(a){
-  cur=a;$("lb-title").textContent=a.t;S.innerHTML="";
-  a.imgs.forEach(function(p,k){
-   var b=el("button"),im=el("img");b.type="button";b.setAttribute("aria-label","ภาพที่ "+(k+1));
-   im.loading="lazy";im.decoding="async";im.alt="";im.src=src(p);b.appendChild(im);b.onclick=function(){show(k)};S.appendChild(b)});
-  L.showModal();document.documentElement.style.overflow="hidden";show(0)}
- L.addEventListener("close",function(){document.documentElement.style.overflow=""});
+ function open(k){$("lb-title").textContent=cur.t;L.showModal();show(k)}
+ T.onclick=function(){S.hidden=!S.hidden;T.setAttribute("aria-pressed",!S.hidden);show(n)};
+ L.addEventListener("close",function(){var b=AG.children[n];if(b){b.scrollIntoView({block:"nearest"});b.focus({preventScroll:true})}});
  $("lb-x").onclick=function(){L.close()};
  $("lb-prev").onclick=function(){show(n-1)};$("lb-next").onclick=function(){show(n+1)};
  L.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();show(n-1)}if(e.key==="ArrowRight"){e.preventDefault();show(n+1)}});
